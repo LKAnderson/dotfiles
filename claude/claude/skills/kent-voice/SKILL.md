@@ -56,6 +56,10 @@ Kent marks non-blocking feedback in plain words instead of a template:
 
 The team taxonomy prefixes (`nit:`, `question:`, `praise:`, `blocking:`) are fine and Kent uses them in newer reviews, lowercase, followed by the same plain sentence.
 
+A `nit:` is one or two sentences: what the change does wrong, then the fix. No example values, no downstream consequence, no list of affected fields, and no "won't hold up the PR" line, since the prefix already says that. Trust the author to see where it applies.
+
+> nit: Swapping the ternary form of `x ? x : null` for `x ?? null` lets empty strings through. `x || null` would preserve the original semantics of the statement.
+
 ### Scope discipline
 
 Push unrelated cleanup out of the current PR rather than piling it on:

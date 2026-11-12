@@ -1,4 +1,5 @@
 {
+  "model": "opus[1m]",
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
@@ -8,10 +9,50 @@
     "playwright@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true
   },
+  "feedbackDrafts": "off",
   "awaySummaryEnabled": false,
   "autoUpdatesChannel": "stable",
   "minimumVersion": "2.1.15",
   "tui": "fullscreen",
   "theme": "auto",
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(pnpm run lint:*)",
+      "Bash(pnpm run test:unit:*)",
+      "Bash(pnpm run typecheck:budget)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(prisma migrate deploy:*)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: pretaa-com (GitHub org; repo also referred to internally as Huml, formerly Pretaa)",
+      "**Cloud provider(s)**: AWS (S3, SES, SQS, SNS, Secrets Manager, ECR)",
+      "**Repository visibility**: Private (pretaa-com/platform-monorepo, confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: Infisical (env vars/secrets across environments); AWS Secrets Manager also in use; CI secrets referenced: MACHINE_IDENTITY_CLIENT_ID, MACHINE_IDENTITY_CLIENT_SECRET, RELEASE_PLEASE_APP_PRIVATE_KEY, RELEASE_PLEASE_CLIENT_ID, SENTRY_AUTH_TOKEN, SLACK_WEBHOOK_URL (names only, not values)",
+      "**Default / protected branches**: `main` is default and protected (confirmed via gh); no rulesets listed",
+      "**CI/CD deploy targets**: GitHub Actions (CI/CD), GitOps with Flux, CodeMagic for mobile builds, deploys to AWS",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: GitHub — trusted repo pretaa-com/platform-monorepo and its origin remote only (no additional orgs configured)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: report-records-0h4kym (config-derived — not a confirmed upload destination; uploads of local data still require confirmation)",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: PHI/biometric health data (Galaxy Watch, HealthKit/Health Connect biometrics, patient/dashboard data), files matching apps/devices/galaxywatch/create-secrets-file.sh, apps/devices/mobile-common/.env(.example), docs/jwt-signing-secrets-and-rotation.md, docs/secrets.md, sql/sirqul-watch-prod-validation.sql, and any .env files — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or segment (e.g. sql/sirqul-watch-prod-validation.sql)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or segment (Terraform under infrastructure/)",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (platform-monorepo: dashboard-api, dashboard-ui, mobile-common, galaxywatch, and shared packages)",
+      "**Trusted repo**: /Users/kent/projects/platform-monorepo (origin: github.com/pretaa-com/platform-monorepo, private) — routine work under this path and its packages/apps subtrees",
+      "**Org-specific CLIs**: pnpm, turbo, prisma, infisical",
+      "routine under packages/ and apps/ prefixes within this repo"
+    ]
+  },
   "voiceEnabled": false
 }
