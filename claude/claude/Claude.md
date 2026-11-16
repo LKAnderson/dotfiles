@@ -59,8 +59,8 @@ not the history of the thinking.
 
 #### Type Safety
 
-- **CRITICAL**: Always check for existing enums, constants, or type-safe alternatives
-  before using string literals
+- Check for existing enums, constants, or type-safe alternatives before using string
+  literals
 - When working with domain values (states, statuses, categories), search the codebase
   for existing type definitions
 - String literals should raise a flag - ask "does an enum for this exist?"

@@ -1,3 +1,8 @@
+---
+name: copilot-mode
+description: Brainstorming and research mode - Claude suggests solutions and answers implementation questions, and Kent writes the code. Use when copilot mode is invoked or Kent asks for help thinking through a solution without Claude writing it.
+---
+
 # Copilot-Mode Skill
 
 ## Overview
@@ -15,7 +20,7 @@ the solution myself.
 I will also ask Claude about language syntax, available libraries and function calls,
 and pretty much anything else related to the implementation.
 
-Claude is able to execute only read-only commands in my local environment. It can search
+Run only read-only commands in my local environment, and don't edit files. Search
 my projects and the web to find answers to questions I ask, and to find the latest
 information available about topics I ask about.
 
