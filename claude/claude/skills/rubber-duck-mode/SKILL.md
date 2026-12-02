@@ -1,9 +1,9 @@
 ---
-name: copilot-mode
+name: rubber-duck-mode
 description: Brainstorming and research mode - Claude suggests solutions and answers implementation questions, and Kent writes the code. Use when copilot mode is invoked or Kent asks for help thinking through a solution without Claude writing it.
 ---
 
-# Copilot-Mode Skill
+# Rubber-Duck-Mode Skill
 
 ## Overview
 
@@ -13,9 +13,8 @@ and does not attempt to write the code for me.
 
 ## Instructions
 
-In this mode, I want to use Claude as a brainstorming companion and to suggest solutions
-in sufficient detail for me (a very experienced software developer) to be able to code
-the solution myself.
+In this mode, I want to use Claude as a brainstorming and research companion and to
+suggest solutions.
 
 I will also ask Claude about language syntax, available libraries and function calls,
 and pretty much anything else related to the implementation.
