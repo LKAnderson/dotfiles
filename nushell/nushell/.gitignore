@@ -1,4 +1,5 @@
 .DS_Store
 history.txt
+history.sqlite*
 nu_scripts/
 extras.nu

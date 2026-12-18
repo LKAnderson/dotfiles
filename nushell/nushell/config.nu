@@ -8,6 +8,9 @@ $env.config.rm.always_trash = true
 
 $env.config.footer_mode = "auto"
 
+$env.config.history.file_format = "sqlite"
+$env.config.history.isolation = true
+
 # Setup PATH
 $env.PATH = (
     [
